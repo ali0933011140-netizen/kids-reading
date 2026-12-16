@@ -1,192 +1,309 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تعلم التهجئة</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة حرف الدال — الحركات والمدود</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Scheherazade+New:wght@700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-<style>
-body {
-  font-family: Tahoma, Arial, sans-serif;
-  background: #fff8ef;
-  text-align: center;
-  padding: 15px;
-}
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
 
-h1 {
-  color: #b34b68;
-  font-size: 30px;
-}
+    .poster-frame {
+      background: #ffffff;
+      border: 6px solid #38bdf8;
+      border-radius: 32px;
+      padding: 28px 24px;
+      max-width: 760px;
+      width: 100%;
+      box-shadow: 0 18px 40px rgba(14, 116, 144, 0.16);
+      text-align: center;
+    }
 
-p { color: #555; }
+    .poster-header {
+      margin-bottom: 20px;
+    }
 
-table {
-  width: 100%;
-  max-width: 650px;
-  margin: 25px auto;
-  border-collapse: collapse;
-  background: white;
-  border: 3px solid #333;
-}
+    .poster-header h1 {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: #0369a1;
+      margin-bottom: 4px;
+    }
 
-td {
-  border: 1px solid #bbb;
-  width: 33.33%;
-  height: 105px;
-  padding: 5px;
-}
+    .poster-header p {
+      font-size: 0.95rem;
+      color: #64748b;
+      font-weight: 700;
+    }
 
-.word {
-  width: 100%;
-  height: 100%;
-  border: none;
-  background: white;
-  color: #b51e4a;
-  font-size: 36px;
-  font-weight: bold;
-  cursor: pointer;
-  border-radius: 8px;
-}
+    .col-headers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 12px;
+    }
 
-.word:active {
-  background: #ffe5ed;
-}
+    .col-badge {
+      background: #f1f5f9;
+      color: #334155;
+      padding: 6px 10px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 900;
+    }
 
-.letters {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 8px;
-}
+    .grid-9 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
 
-.letter {
-  background: #e5f1ff;
-  color: #245c91;
-  border: 1px solid #aacbea;
-  border-radius: 8px;
-  padding: 8px 12px;
-  font-size: 21px;
-  cursor: pointer;
-}
+    .cell-card {
+      position: relative;
+      border-radius: 24px;
+      padding: 22px 10px 16px;
+      cursor: pointer;
+      border: 4px solid transparent;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 145px;
+    }
 
-button:hover {
-  background-color: #fff0f3;
-}
+    .cell-card:hover {
+      transform: translateY(-4px);
+    }
 
-#status {
-  color: #b34b68;
-  font-size: 17px;
-  margin: 15px;
-}
-</style>
+    .cell-card:active {
+      transform: scale(0.96);
+    }
+
+    /* ألوان الصف الأول (الفتحة ومد الألف) */
+    .row-fatha {
+      background: #fff1f2;
+      border-color: #fecdd3;
+      color: #be123c;
+    }
+    .row-fatha.playing {
+      background: #ffe4e6;
+      border-color: #e11d48;
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.25);
+      transform: scale(1.05);
+    }
+
+    /* ألوان الصف الثاني (الضمة ومد الواو) */
+    .row-damma {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #b45309;
+    }
+    .row-damma.playing {
+      background: #fef3c7;
+      border-color: #d97706;
+      box-shadow: 0 10px 24px rgba(217, 119, 6, 0.25);
+      transform: scale(1.05);
+    }
+
+    /* ألوان الصف الثالث (الكسرة ومد الياء) */
+    .row-kasra {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #047857;
+    }
+    .row-kasra.playing {
+      background: #d1fae5;
+      border-color: #059669;
+      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.25);
+      transform: scale(1.05);
+    }
+
+    .arabic-text {
+      font-family: 'Scheherazade New', serif;
+      font-size: 4rem;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .cell-type {
+      font-size: 0.8rem;
+      font-weight: 700;
+      opacity: 0.8;
+      margin-top: 4px;
+    }
+
+    .speaker-dot {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      font-size: 1rem;
+      opacity: 0.55;
+    }
+
+    .row-actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .row-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.15s;
+    }
+
+    .row-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-2px);
+    }
+
+    .btn-r1 { background: #e11d48; }
+    .btn-r2 { background: #d97706; }
+    .btn-r3 { background: #059669; }
+
+    @media (max-width: 520px) {
+      .arabic-text { font-size: 3rem; }
+      .cell-card { min-height: 115px; padding: 14px 6px; }
+    }
+  </style>
 </head>
-
 <body>
 
-<h1>📚 هيا نتعلم التهجئة!</h1>
-<p>اضغط على المقطع لسماع نطقه، أو على الحرف لسماع اسمه.</p>
+  <div class="poster-frame">
+    <div class="poster-header">
+      <h1>حَرْفُ الدَّالِ بِالحَرَكَاتِ وَالمُدُودِ</h1>
+      <p>اضغط على أي خانة لسماع النطق الصحيح بصوت واضح</p>
+    </div>
 
-<table>
-<tbody id="lesson"></tbody>
-</table>
+    <div class="col-headers">
+      <div class="col-badge">حركة قصيرة</div>
+      <div class="col-badge">مد طويل</div>
+      <div class="col-badge">كلمة</div>
+    </div>
 
-<div id="status">🔊 اضغط على أي مقطع للبدء</div>
+    <div class="grid-9" id="posterGrid"></div>
 
-<button class="letter" onclick="stopAudio()">
-⏹️ إيقاف الصوت
-</button>
+    <div class="row-actions">
+      <button class="row-btn btn-r1" onclick="playRow(0)">🔊 اقرأ السطر الأول (دَ - دَا - دَارٌ)</button>
+      <button class="row-btn btn-r2" onclick="playRow(1)">🔊 اقرأ السطر الثاني (دُ - دُو - دُودٌ)</button>
+      <button class="row-btn btn-r3" onclick="playRow(2)">🔊 اقرأ السطر الثالث (دِ - دِي - دِيكٌ)</button>
+    </div>
+  </div>
 
-<script>
+  <script>
+    const cells = [
+      // السطر الأول
+      { display: 'دَ',   spoken: 'دَ',      type: 'فتحة قصيرة', rowClass: 'row-fatha', rate: 1.05 },
+      { display: 'دَا',  spoken: 'دَااا',   type: 'مد بالألف',   rowClass: 'row-fatha', rate: 0.62 },
+      { display: 'دَارٌ', spoken: 'دَااارٌ', type: 'كلمة',        rowClass: 'row-fatha', rate: 0.80 },
 
-// المقاطع والكلمات حسب الورقة المرفقة
-const data = [
- ["دَ", "دِي", "دِيم"],
- ["ذَ", "ذَا", "ذَام"],
- ["ذُ", "ذُو", "ذُود"],
- ["ذِ", "ذِي", "ذِيو"],
- ["دَم", "بَلَد", "لَبَد"]
-];
+      // السطر الثاني
+      { display: 'دُ',   spoken: 'دُ',      type: 'ضمة قصيرة',  rowClass: 'row-damma', rate: 1.05 },
+      { display: 'دُو',  spoken: 'دُووو',   type: 'مد بالواو',   rowClass: 'row-damma', rate: 0.62 },
+      { display: 'دُودٌ', spoken: 'دُووودٌ', type: 'كلمة',        rowClass: 'row-damma', rate: 0.80 },
 
-// أسماء الحروف
-const names = {
- "ا":"أَلِف", "ب":"بَاء", "ت":"تَاء",
- "ث":"ثَاء", "ج":"جِيم", "ح":"حَاء",
- "خ":"خَاء", "د":"دَال", "ذ":"ذَال",
- "ر":"رَاء", "ز":"زَاي", "س":"سِين",
- "ش":"شِين", "ص":"صَاد", "ض":"ضَاد",
- "ط":"طَاء", "ظ":"ظَاء", "ع":"عَيْن",
- "غ":"غَيْن", "ف":"فَاء", "ق":"قَاف",
- "ك":"كَاف", "ل":"لَام", "م":"مِيم",
- "ن":"نُون", "ه":"هَاء", "و":"وَاو",
- "ي":"يَاء"
-};
+      // السطر الثالث
+      { display: 'دِ',   spoken: 'دِ',      type: 'كسرة قصيرة', rowClass: 'row-kasra', rate: 1.05 },
+      { display: 'دِي',  spoken: 'دِييي',   type: 'مد بالياء',   rowClass: 'row-kasra', rate: 0.62 },
+      { display: 'دِيكٌ', spoken: 'دِيييكٌ', type: 'كلمة',        rowClass: 'row-kasra', rate: 0.80 }
+    ];
 
-const lesson = document.getElementById("lesson");
+    let selectedVoice = null;
 
-function speak(text) {
-  speechSynthesis.cancel();
+    function loadArabicVoice() {
+      const voices = window.speechSynthesis.getVoices();
+      selectedVoice =
+        voices.find(v => v.lang.startsWith('ar') && (v.name.includes('Salma') || v.name.includes('Hoda') || v.name.includes('Zariyah') || v.name.includes('Google'))) ||
+        voices.find(v => v.lang.startsWith('ar')) ||
+        null;
+    }
 
-  const speech = new SpeechSynthesisUtterance(text);
-  speech.lang = "ar-SA";
-  speech.rate = 0.78;
-  speech.pitch = 1.3;
-  speech.volume = 1;
+    loadArabicVoice();
+    if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+      speechSynthesis.onvoiceschanged = loadArabicVoice;
+    }
 
-  const voices = speechSynthesis.getVoices();
-  const arabicVoice = voices.find(v =>
-    v.lang.toLowerCase().startsWith("ar")
-  );
+    function speakCell(index, onComplete) {
+      const item = cells[index];
+      const allCards = document.querySelectorAll('.cell-card');
+      allCards.forEach(c => c.classList.remove('playing'));
 
-  if (arabicVoice) speech.voice = arabicVoice;
+      const activeCard = allCards[index];
+      if (activeCard) activeCard.classList.add('playing');
 
-  document.getElementById("status").textContent =
-    "🔊 نستمع إلى: " + text;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(item.spoken);
+      utter.lang = 'ar-SA';
+      if (selectedVoice) utter.voice = selectedVoice;
 
-  speechSynthesis.speak(speech);
-}
+      // رفع طبقة الصوت لمحاكاة صوت طفل واضح مع ضبط سرعة المد والحركة
+      utter.pitch = 1.55;
+      utter.rate = item.rate;
 
-function stopAudio() {
-  speechSynthesis.cancel();
-  document.getElementById("status").textContent =
-    "تم إيقاف الصوت";
-}
+      utter.onend = () => {
+        if (activeCard) activeCard.classList.remove('playing');
+        if (onComplete) onComplete();
+      };
 
-data.forEach(row => {
-  const tr = document.createElement("tr");
+      utter.onerror = () => {
+        if (activeCard) activeCard.classList.remove('playing');
+      };
 
-  row.forEach(word => {
-    const td = document.createElement("td");
+      window.speechSynthesis.speak(utter);
+    }
 
-    const main = document.createElement("button");
-    main.className = "word";
-    main.textContent = word;
-    main.onclick = () => speak(word);
+    function playRow(rowIndex) {
+      const start = rowIndex * 3;
+      speakCell(start, () => {
+        setTimeout(() => {
+          speakCell(start + 1, () => {
+            setTimeout(() => {
+              speakCell(start + 2);
+            }, 350);
+          });
+        }, 350);
+      });
+    }
 
-    const letters = document.createElement("div");
-    letters.className = "letters";
-
-    // أزرار الحروف داخل المقطع
-    const chars = [...word].filter(c =>
-      /[\u0621-\u064A]/.test(c)
-    );
-
-    chars.forEach(char => {
-      const b = document.createElement("button");
-      b.className = "letter";
-      b.textContent = char;
-      b.onclick = () => speak(names[char] || char);
-      letters.appendChild(b);
+    const grid = document.getElementById('posterGrid');
+    cells.forEach((cell, idx) => {
+      const card = document.createElement('div');
+      card.className = `cell-card ${cell.rowClass}`;
+      card.innerHTML = `
+        <span class="speaker-dot">🔊</span>
+        <div class="arabic-text">${cell.display}</div>
+        <div class="cell-type">${cell.type}</div>
+      `;
+      card.addEventListener('click', () => speakCell(idx));
+      grid.appendChild(card);
     });
-
-    td.appendChild(main);
-    td.appendChild(letters);
-    tr.appendChild(td);
-  });
-
-  lesson.appendChild(tr);
-});
-
-</script>
+  </script>
 </body>
 </html>
